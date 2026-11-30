@@ -37,5 +37,8 @@ jobs:
       - name: Probe P_X-1 linear diffusion
         run: python research/p_x1_linear_diffusion.py
 
+      - name: Search P_X-1 two-active-nibble diffusion
+        run: python research/p_x1_two_nibble_search.py
+
       - name: Check candidate round inverses
         run: python research/candidate_roundtrip.py
