@@ -21,6 +21,7 @@ SHA-X-Core follows a specification-first workflow. No production implementation 
 
 Research material now available:
 - [Sponge security and parameter options](./SPONGE-SECURITY-OPTIONS.md) — generic bounds for the classical sponge, state/rate/capacity trade-offs, and SPONGE-DM as an alternative mode.
+- [Feed-forward sponge collision cryptanalysis](./FEEDFORWARD-SPONGE-CRYPTANALYSIS.md) — a November 2026 preprint and its implications for collision analysis of SPONGE-DM/EDM.
 
 - [ ] Approve target digest length: 1024 bits.
 - [ ] Confirm 64-bit words and the external 1024-bit input chunk.
