@@ -164,6 +164,8 @@ P_{X-2}=T_{N-1}\circ\cdots\circ T_1\circ T_0.
 
 Each pair update is a Feistel permutation regardless of whether F itself is invertible. Since every stage consists of disjoint pairs, each stage and therefore the full composition is bijective.
 
+**Cryptanalysis warning:** do not estimate a trail's total differential probability by multiplying independent probabilities for consecutive modular additions. Qin and Wu show that constraints and non-uniform intermediate bits can make some such trails impossible or change their probability; they develop SAT-based validation and #SAT-based probability calculation for these cases ([Qin & Wu, 2022](https://arxiv.org/abs/2203.09741)). P_X-2 therefore needs a carry-aware model that validates the complete trail, not just isolated addition transitions.
+
 **What remains unproven:** strength of the ARX branch function, differential and rotational resistance, diffusion speed, resistance to structural attacks, and the required macro-round count. ARX is not automatically secure because it uses addition, rotation and XOR; the literature provides dedicated differential and rotational cryptanalysis methods for such designs. [Leurent, Analysis of Differential Attacks in ARX Constructions](https://doi.org/10.1007/978-3-642-34961-4_15) · [Khovratovich and Nikolić, Rotational Cryptanalysis of ARX](https://orbilu.uni.lu/handle/10993/20041)
 
 ## 4. Comparison
@@ -250,6 +252,7 @@ In particular, “return the first 16 words” is not an approved output rule. T
 4. A. Bogdanov et al., [PRESENT: An Ultra-Lightweight Block Cipher](https://www.iacr.org/archive/ches2007/47270450/47270450.pdf), CHES 2007.
 5. G. Leurent, [Analysis of Differential Attacks in ARX Constructions](https://doi.org/10.1007/978-3-642-34961-4_15), ASIACRYPT 2012.
 6. D. Khovratovich and I. Nikolić, [Rotational Cryptanalysis of ARX](https://orbilu.uni.lu/handle/10993/20041), FSE 2010.
+7. H. Qin and B. Wu, [Towards non-independence of modular additions in searching differential trails of ARX ciphers](https://arxiv.org/abs/2203.09741), 2022.
 
 ---
 **Research status:** two bijective architecture templates are defined. No final parameter set, round count, SHA-X digest construction or cryptographic security claim has been approved.
