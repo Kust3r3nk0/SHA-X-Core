@@ -117,6 +117,28 @@ SHA-X-Core/
 
 # English version
 
+
+## Rust prototype
+
+The repository now contains an initial Rust crate scaffold:
+
+- `Word64`: explicit 64-bit XOR, wrapping addition and rotation operations;
+- `Block1024`: fixed-size 128-byte input block with provisional big-endian parsing;
+- `State2048`: storage for the proposed 32-word state;
+- integration tests for the low-level primitives.
+
+This is **not yet SHA-X hashing**. There is deliberately no `hash()` function and no invented permutation. Big-endian parsing is a provisional implementation convention, not a frozen algorithm rule.
+
+### Build and test
+
+Requires a stable Rust toolchain.
+
+```bash
+cargo fmt --check
+cargo test
+cargo clippy --all-targets --all-features -- -D warnings
+```
+
 ## 1. Purpose
 
 **SHA-X-Core** is the dedicated repository for the software core of the SHA-X project.
