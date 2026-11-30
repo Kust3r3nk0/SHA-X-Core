@@ -244,6 +244,13 @@ def check_round_trip(
 
 
 def main() -> None:
+    # Every stage must partition all 32 word positions into 16 disjoint pairs.
+    for stage in range(5):
+        pairs = pair_indices(stage)
+        paired_indices = [index for pair in pairs for index in pair]
+        if len(pairs) != 16 or sorted(paired_indices) != list(range(WORD_COUNT)):
+            raise AssertionError(f"Stage {stage} is not a 16-pair partition.")
+
     states = make_test_states()
     p_x1_schedule = make_rotation_schedule(SEED)
     p_x1_constants = make_round_constants(SEED ^ 0x11111111)
