@@ -23,7 +23,7 @@ The following values are project requirements or current candidates; they must n
 | Round count | — | Open |
 | Padding and domain separation | — | Open |
 
-For a sponge over a 2048-bit permutation, a rate of 1024 bits implies a capacity of 1024 bits. In the ideal-sponge model, generic collision security is bounded by approximately 2^(c/2), while generic preimage security depends on both capacity and requested output length. With c = 1024 and a 1024-bit digest, the familiar generic bounds are approximately 2^512 for collisions and 2^1024 for preimages. These are construction-level upper bounds, **not** a claim about a concrete P_X: structural weaknesses, distinguishers, differential trails, or implementation defects can reduce security substantially.
+For a sponge over a 2048-bit permutation, a rate of 1024 bits implies a capacity of 1024 bits. For the conservative generic security level commonly stated for the sponge construction, the capacity gives a bound of approximately c/2 bits. With c = 1024, this corresponds to a 512-bit generic security level; the NIST introductory treatment states this bound for both collision and preimage resistance. This is a construction-level bound, **not** a claim about a concrete P_X: structural weaknesses, distinguishers, differential trails, or implementation defects can reduce security substantially.
 
 The rate/capacity split and output procedure must be specified together. A 1024-bit digest cannot be defined merely by saying “take the first 16 words” unless the exact state layout, squeeze procedure, domain separation and serialization are fixed.
 
