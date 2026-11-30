@@ -1,0 +1,41 @@
+name: Research Checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "research/**"
+      - ".github/workflows/research.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "research/**"
+      - ".github/workflows/research.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    name: Python research checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile research scripts
+        run: python -m compileall -q research
+
+      - name: Verify PRESENT S-box metrics
+        run: python research/sbox_metrics.py
+
+      - name: Probe P_X-1 linear diffusion
+        run: python research/p_x1_linear_diffusion.py
+
+      - name: Check candidate round inverses
+        run: python research/candidate_roundtrip.py
