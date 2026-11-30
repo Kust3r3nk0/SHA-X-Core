@@ -1,0 +1,216 @@
+# SHA-X-Core
+
+**Cryptographic Core Implementation of SHA-X**  
+**A companion repository to [SHA-X](https://github.com/Kust3r3nk0/SHA-X)**
+
+[Русская версия](#русская-версия) · [English version](#english-version)
+
+> **Project:** SHA-X-Core  
+> **Parent project:** SHA-X  
+> **Target digest:** 1024 bits (128 bytes)  
+> **Word size:** 64 bits  
+> **Input block:** 1024 bits  
+> **Proposed state:** 2048 bits  
+> **Status:** Research scaffold — no finalized permutation or production implementation
+
+SHA-X-Core is the dedicated implementation repository for the cryptographic core of SHA-X. It will contain the reference implementation, state and permutation logic, test vectors, correctness tests, cryptanalysis experiments and performance benchmarks.
+
+The algorithm is not complete. The permutation \(P_X\), round function, constants and final security parameters have not yet been defined. This repository must not be interpreted as a claim that a working or secure hash function already exists.
+
+---
+
+# Русская версия
+
+## 1. Назначение
+
+**SHA-X-Core** — отдельный репозиторий для разработки программного ядра проекта SHA-X.
+
+Основной репозиторий SHA-X хранит общую концепцию, требования и нормативную математическую спецификацию. SHA-X-Core предназначен для реализации этой спецификации и проверки поведения алгоритма на практике.
+
+## 2. Зафиксированные параметры проекта
+
+| Параметр | Значение | Статус |
+|---|---:|---|
+| Название алгоритма | SHA-X | Зафиксировано |
+| Целевая длина дайджеста | 1024 бита | Зафиксировано |
+| Размер машинного слова | 64 бита | Зафиксировано |
+| Размер входного блока | 1024 бита | Зафиксировано |
+| Размер внутреннего состояния | 2048 бит | Предлагается |
+| Количество слов состояния | 32 × 64 бита | Предлагается |
+| Конструкция | Sponge-подобная | Исследовательский кандидат |
+| Перестановка \(P_X\) | Не определена | В разработке |
+
+## 3. Границы ответственности
+
+**В SHA-X-Core входят:**
+
+- реализация операций над 64-битными словами;
+- представление и преобразование внутреннего состояния;
+- реализация перестановки \(P_X\) после её утверждения;
+- обработка блоков, поглощение и выдача результата;
+- сериализация и кодирование;
+- тесты корректности и граничных случаев;
+- тестовые векторы;
+- статистические эксперименты и криптоаналитические инструменты;
+- бенчмарки и профилирование.
+
+**В основном SHA-X остаются:**
+
+- общая концепция и цели проекта;
+- решения по архитектуре и безопасности;
+- нормативная математическая спецификация;
+- журнал изменений алгоритма;
+- документация по применению в распределённых системах.
+
+## 4. Архитектура на текущем этапе
+
+Предлагаемый профиль использует 2048-битное состояние из 32 слов по 64 бита. Первые 16 слов составляют 1024-битную область rate, следующие 16 слов — 1024-битную область capacity.
+
+Целевая длина результата — 1024 бита, то есть первые 16 слов итогового состояния в рассматриваемом кандидате.
+
+Этот профиль остаётся исследовательским предложением до утверждения в главной спецификации SHA-X. Ключевая перестановка \(P_X\) ещё не спроектирована. До её определения нельзя выпускать совместимую реализацию или заявлять криптографическую стойкость.
+
+## 5. Принципы реализации
+
+1. **Specification-first:** код должен соответствовать утверждённой спецификации, а не подменять её.
+2. **Determinism:** одинаковый вход и профиль должны давать одинаковый результат на всех поддерживаемых платформах.
+3. **No undefined behavior:** переполнения, сдвиги и преобразования типов должны иметь явно заданную семантику.
+4. **Testability:** каждое преобразование должно иметь проверяемые тесты.
+5. **Reproducibility:** тестовые векторы и результаты экспериментов должны быть воспроизводимыми.
+6. **Security transparency:** найденные слабости и ограничения документируются, а не скрываются.
+7. **No premature deployment:** ядро не предназначено для защиты реальных активов до независимого криптоанализа и аудита.
+
+## 6. Планируемая структура
+
+\`\`\`text
+SHA-X-Core/
+├── README.md
+├── docs/
+│   ├── CORE-ARCHITECTURE.md
+│   └── DEVELOPMENT-PLAN.md
+├── src/                 # будет добавлен после выбора языка и утверждения API
+├── tests/               # модульные и интеграционные тесты
+├── test-vectors/        # опубликованные контрольные векторы
+├── benchmarks/          # воспроизводимые измерения
+└── research/            # экспериментальные скрипты и результаты
+\`\`\`
+
+Каталоги исходного кода и тестов будут добавлены вместе с выбранным языком реализации и первой проверяемой версией математического ядра. Пустые заглушки не должны создавать впечатление готовой реализации.
+
+## 7. Связанные материалы
+
+- [Основной проект SHA-X](https://github.com/Kust3r3nk0/SHA-X)
+- [Математическая спецификация SHA-X](https://github.com/Kust3r3nk0/SHA-X/blob/main/docs/SHA-X-SPECIFICATION.md)
+
+## 8. Текущий статус
+
+- [x] Создан отдельный публичный репозиторий ядра.
+- [x] Зафиксирована связь с основным проектом SHA-X.
+- [x] Определены границы ответственности.
+- [ ] Утверждён язык реализации.
+- [ ] Завершено проектирование \(P_X\).
+- [ ] Подготовлена эталонная реализация.
+- [ ] Добавлены тестовые векторы.
+- [ ] Проведён независимый криптоанализ.
+
+---
+
+# English version
+
+## 1. Purpose
+
+**SHA-X-Core** is the dedicated repository for the software core of the SHA-X project.
+
+The main SHA-X repository contains the project concept, requirements and normative mathematical specification. SHA-X-Core is responsible for implementing that specification and validating the algorithm in practice.
+
+## 2. Current project parameters
+
+| Parameter | Value | Status |
+|---|---:|---|
+| Algorithm name | SHA-X | Confirmed |
+| Target digest size | 1024 bits | Confirmed |
+| Machine word size | 64 bits | Confirmed |
+| Input block size | 1024 bits | Confirmed |
+| Internal state width | 2048 bits | Proposed |
+| State words | 32 × 64 bits | Proposed |
+| Construction | Sponge-like | Research candidate |
+| Permutation \(P_X\) | Undefined | Not yet designed |
+
+## 3. Responsibility boundaries
+
+**SHA-X-Core owns:**
+
+- implementation of 64-bit word operations;
+- internal-state representation and transformation;
+- implementation of permutation \(P_X\) after approval;
+- block processing, absorption and output extraction;
+- serialization and encoding;
+- correctness and boundary tests;
+- test vectors;
+- statistical experiments and cryptanalysis tooling;
+- benchmarks and profiling.
+
+**The main SHA-X repository owns:**
+
+- overall project concept and objectives;
+- architecture and security decisions;
+- normative mathematical specification;
+- algorithm change log;
+- distributed-systems application documentation.
+
+## 4. Current architecture
+
+The proposed profile uses a 2048-bit state consisting of 32 64-bit words. The first 16 words form the 1024-bit rate portion; the remaining 16 form the 1024-bit capacity portion.
+
+The target digest is 1024 bits, or the first 16 words of the final state in this candidate.
+
+This profile remains a research proposal until approved in the main SHA-X specification. The core permutation \(P_X\) has not yet been designed. No interoperable implementation or cryptographic security claim is possible before it is defined.
+
+## 5. Implementation principles
+
+1. **Specification-first:** code must implement the approved specification, not silently replace it.
+2. **Determinism:** identical inputs and profiles must produce identical outputs on all supported platforms.
+3. **No undefined behavior:** overflow, shifts and type conversions must have explicit semantics.
+4. **Testability:** every transformation must have verifiable tests.
+5. **Reproducibility:** test vectors and experimental results must be reproducible.
+6. **Security transparency:** weaknesses and limitations must be documented.
+7. **No premature deployment:** the core is not suitable for protecting real assets before independent cryptanalysis and audit.
+
+## 6. Planned repository layout
+
+\`\`\`text
+SHA-X-Core/
+├── README.md
+├── docs/
+│   ├── CORE-ARCHITECTURE.md
+│   └── DEVELOPMENT-PLAN.md
+├── src/                 # add after language and API approval
+├── tests/               # unit and integration tests
+├── test-vectors/        # published known-answer vectors
+├── benchmarks/          # reproducible performance measurements
+└── research/            # experimental scripts and results
+\`\`\`
+
+Source and test directories will be introduced together with the selected implementation language and the first testable version of the mathematical core. Empty placeholders must not imply that an implementation is complete.
+
+## 7. Related resources
+
+- [Main SHA-X project](https://github.com/Kust3r3nk0/SHA-X)
+- [SHA-X mathematical specification](https://github.com/Kust3r3nk0/SHA-X/blob/main/docs/SHA-X-SPECIFICATION.md)
+
+## 8. Current status
+
+- [x] Separate public core repository created.
+- [x] Link to the main SHA-X project documented.
+- [x] Responsibility boundaries defined.
+- [ ] Implementation language selected.
+- [ ] \(P_X\) designed.
+- [ ] Reference implementation prepared.
+- [ ] Test vectors added.
+- [ ] Independent cryptanalysis performed.
+
+---
+
+## Disclaimer
+
+SHA-X-Core is an experimental software-development project. It does not currently contain a finalized cryptographic hash implementation and makes no security guarantees.
