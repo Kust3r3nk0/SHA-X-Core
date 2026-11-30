@@ -29,6 +29,12 @@ SHA-X-Core follows a specification-first workflow. No production implementation 
 
 ## Phase 2 — Design and analyze the permutation
 
+Research material now available:
+- [Permutation design study](./PERMUTATION-DESIGN.md) — SPN, ARX and Feistel families and evaluation criteria.
+- [Permutation candidate architectures](./PERMUTATION-CANDIDATES.md) — two bijective 2048-bit-state research templates.
+
+These documents are design proposals only. They do not complete the phase: parameter selection, experiments, cryptanalysis and independent review remain outstanding.
+
 - [ ] Define state layout and word indexing.
 - [ ] Explore candidate nonlinear and diffusion layers.
 - [ ] Ensure the proposed transformation is bijective if required by the mode.
