@@ -87,6 +87,14 @@ def main() -> None:
         for output_mask in range(1, SIZE)
     )
 
+    # Regression checks for the published PRESENT S-box component metrics.
+    if max_ddt != 4:
+        raise AssertionError(f"Unexpected maximum DDT entry: {max_ddt}")
+    if max_abs_walsh != 8:
+        raise AssertionError(
+            f"Unexpected maximum absolute Walsh coefficient: {max_abs_walsh}"
+        )
+
     print("PRESENT 4-bit S-box component check")
     print(f"bijective: yes")
     print(f"inverse verified for all {SIZE} inputs: yes")
