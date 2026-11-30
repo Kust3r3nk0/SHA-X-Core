@@ -35,10 +35,8 @@ impl Block1024 {
     pub fn to_words_be(&self) -> [u64; 16] {
         let mut words = [0_u64; 16];
 
-        for (index, chunk) in self.bytes.chunks_exact(8).enumerate() {
-            let mut word_bytes = [0_u8; 8];
-            word_bytes.copy_from_slice(chunk);
-            words[index] = u64::from_be_bytes(word_bytes);
+        for (index, chunk) in self.bytes.as_chunks::<8>().0.iter().enumerate() {
+            words[index] = u64::from_be_bytes(*chunk);
         }
 
         words
