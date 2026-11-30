@@ -91,7 +91,9 @@ SHA-X-Core/
 ├── README.md
 ├── docs/
 │   ├── CORE-ARCHITECTURE.md
-│   └── DEVELOPMENT-PLAN.md
+│   ├── DEVELOPMENT-PLAN.md
+│   ├── PERMUTATION-DESIGN.md
+│   └── PERMUTATION-CANDIDATES.md
 ├── src/                 # будет добавлен после выбора языка и утверждения API
 ├── tests/               # модульные и интеграционные тесты
 ├── test-vectors/        # опубликованные контрольные векторы
