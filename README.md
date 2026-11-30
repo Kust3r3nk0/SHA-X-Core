@@ -100,7 +100,8 @@ SHA-X-Core/
 ├── benchmarks/          # воспроизводимые измерения
 └── research/
     ├── sbox_metrics.py          # свойства S-box, не всего алгоритма
-    └── p_x1_linear_diffusion.py # ранняя проверка линейного слоя P_X-1
+    ├── p_x1_linear_diffusion.py # ранняя проверка линейного слоя P_X-1
+    └── candidate_roundtrip.py   # проверка обратимости двух кандидатов
 \`\`\`
 
 Каталоги исходного кода и тестов будут добавлены вместе с выбранным языком реализации и первой проверяемой версией математического ядра. Пустые заглушки не должны создавать впечатление готовой реализации.
@@ -115,8 +116,10 @@ SHA-X-Core/
 - [x] Создан отдельный публичный репозиторий ядра.
 - [x] Зафиксирована связь с основным проектом SHA-X.
 - [x] Определены границы ответственности.
-- [ ] Утверждён язык реализации.
-- [ ] Завершено проектирование \(P_X\).
+- [x] Подготовлены исследовательские шаблоны P_X-1 (SPN) и P_X-2 (ARX-Feistel).
+- [x] Добавлены воспроизводимые Python-проверки компонентов и обратных преобразований.
+- [ ] Выбран и полностью проанализирован вариант \\(P_X\\).
+- [ ] Утверждён нормативный профиль SHA-X.
 - [ ] Подготовлена эталонная реализация.
 - [ ] Добавлены тестовые векторы.
 - [ ] Проведён независимый криптоанализ.
@@ -237,11 +240,13 @@ Source and test directories will be introduced together with the selected implem
 - [x] Separate public core repository created.
 - [x] Link to the main SHA-X project documented.
 - [x] Responsibility boundaries defined.
-- [ ] Implementation language selected.
-- [ ] \(P_X\) designed.
+- [x] Research templates prepared for P_X-1 (SPN) and P_X-2 (ARX-Feistel).
+- [x] Reproducible Python checks added for components and inverse transformations.
+- [ ] Select and fully analyze a \\(P_X\\) candidate.
+- [ ] Approve the normative SHA-X profile.
 - [ ] Reference implementation prepared.
 - [ ] Test vectors added.
-- [ ] Independent cryptanalysis performed.
+- [ ] Independent cryptanalysis completed.
 
 ---
 
