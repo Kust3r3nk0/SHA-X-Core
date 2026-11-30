@@ -108,6 +108,7 @@ def main() -> None:
 
     output_weights: list[int] = []
     active_word_counts: list[int] = []
+    active_nibble_outputs: list[int] = []
 
     # Exhaustively test all 2048 one-bit input differences.
     for input_bit in range(STATE_BITS):
@@ -117,6 +118,22 @@ def main() -> None:
         output = apply_linear_layer(state, alpha, beta)
         output_weights.append(hamming_weight(output))
         active_word_counts.append(sum(word != 0 for word in output))
+
+    # Exhaustively test all nonzero values in each of the 512 input nibbles.
+    for word_index in range(WORD_COUNT):
+        for nibble_index in range(16):
+            shift = 4 * nibble_index
+            for nibble_value in range(1, 16):
+                state = [0] * WORD_COUNT
+                state[word_index] = nibble_value << shift
+                output = apply_linear_layer(state, alpha, beta)
+                active_nibbles = sum(
+                    1
+                    for word in output
+                    for output_shift in range(0, 64, 4)
+                    if ((word >> output_shift) & 0xF) != 0
+                )
+                active_nibble_outputs.append(active_nibbles)
 
     # Check the inverse on deterministic pseudo-random full states.
     generator = random.Random(RESEARCH_SEED ^ 0xA5A5A5A5)
@@ -147,7 +164,19 @@ def main() -> None:
         f"{statistics.median(active_word_counts)}/"
         f"{max(active_word_counts)}"
     )
-    print("Interpretation: diffusion diagnostics only; not a security proof.")
+    print("single-active-nibble input cases tested: 7680")
+    print(
+        "active output nibbles (min/median/mean/max): "
+        f"{min(active_nibble_outputs)}/"
+        f"{statistics.median(active_nibble_outputs)}/"
+        f"{statistics.fmean(active_nibble_outputs):.3f}/"
+        f"{max(active_nibble_outputs)}"
+    )
+    print(
+        "single-nibble branch-sum minimum (input + output active nibbles): "
+        f"{1 + min(active_nibble_outputs)}"
+    )
+    print("Interpretation: single-input diagnostics only; not a branch-number proof.")
 
 
 if __name__ == "__main__":
