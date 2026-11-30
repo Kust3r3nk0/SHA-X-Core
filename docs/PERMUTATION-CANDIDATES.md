@@ -52,6 +52,14 @@ The initial experiment may use the PRESENT 4-bit S-box:
 
 It is a permutation, so the substitution layer is invertible. The PRESENT design paper reports a maximum differential count of 4 for nonzero input/output differences and a maximum absolute Walsh coefficient of 8 for its S-box. Those are useful component-level properties, not a security result for SHA-X. The paper's active-S-box bounds depend on PRESENT's own specific diffusion wiring; **they do not apply to the diffusion network below**. [Bogdanov et al., PRESENT (CHES 2007)](https://www.iacr.org/archive/ches2007/47270450/47270450.pdf)
 
+The component metrics can be reproduced with the dependency-free checker [`research/sbox_metrics.py`](../research/sbox_metrics.py):
+
+```bash
+python3 research/sbox_metrics.py
+```
+
+The checker verifies bijectivity, the inverse table, the maximum nonzero-input DDT entry and the maximum absolute nontrivial Walsh coefficient. It analyzes the S-box only.
+
 ### 2.2 Reversible word-diffusion network
 
 For every stage k = 0, 1, 2, 3, 4, pair each word index i whose k-th index bit is zero with:
