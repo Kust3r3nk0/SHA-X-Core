@@ -19,11 +19,16 @@ SHA-X-Core follows a specification-first workflow. No production implementation 
 
 ## Phase 1 — Freeze the algorithm profile
 
+Research material now available:
+- [Sponge security and parameter options](./SPONGE-SECURITY-OPTIONS.md) — generic bounds for the classical sponge, state/rate/capacity trade-offs, and SPONGE-DM as an alternative mode.
+
 - [ ] Approve target digest length: 1024 bits.
-- [ ] Confirm 64-bit words and 1024-bit input block.
-- [ ] Approve or revise 2048-bit internal state.
-- [ ] Approve or revise sponge mode, rate and capacity.
-- [ ] Freeze message framing, domain separation and padding.
+- [ ] Confirm 64-bit words and the external 1024-bit input chunk.
+- [ ] Define target generic security levels separately for collision, preimage and second-preimage resistance.
+- [ ] Compare the classical sponge with SPONGE-DM / SPONGE-EDM using the complete construction and proof, not only the abstract.
+- [ ] Approve or revise state width, sponge mode, rate and capacity.
+- [ ] Define a maximum message length where required by the selected security bound.
+- [ ] Freeze message framing, domain separation, padding and output extraction.
 
 **Exit condition:** the main specification contains no ambiguous or conflicting definitions for the approved profile.
 
