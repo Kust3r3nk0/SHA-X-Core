@@ -90,6 +90,8 @@ x &= x'\oplus \operatorname{ROTL}(y,a).
 
 Each stage is a parallel set of disjoint reversible pair transformations. The five pairings connect the 32 word positions along the five dimensions of a 5-dimensional hypercube. This establishes a connected word-interaction graph; it does **not** prove rapid bit-level diffusion, a high branch number, or resistance to differential trails.
 
+**Preliminary probe:** a deterministic test-only schedule (seed `0x53484158`) was evaluated on all 2048 one-bit input differences. The output Hamming weights had minimum 32, median 85, mean 90.969 and maximum 193; each output activated 31–32 of the 32 words. The inverse restored 100/100 deterministic random states. The experiment is reproducible with [`research/p_x1_linear_diffusion.py`](../research/p_x1_linear_diffusion.py). These are single-layer diagnostics for one arbitrary schedule, not a branch-number proof, not a multi-round trail analysis and not evidence of cryptographic security.
+
 ### 2.3 Round definition
 
 Let RC[r,i] be a public 64-bit round constant and let a[r,k,i], b[r,k,i] be public rotation offsets in the range 1..63. Their derivation and values are open.
