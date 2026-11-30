@@ -64,11 +64,15 @@ The algorithm is not complete. The permutation \(P_X\), round function, constant
 
 ## 4. Архитектура на текущем этапе
 
-Предлагаемый профиль использует 2048-битное состояние из 32 слов по 64 бита. Первые 16 слов составляют 1024-битную область rate, следующие 16 слов — 1024-битную область capacity.
+В исследованиях рассматривается кандидатное 2048-битное состояние из 32 слов по 64 бита. Один из изучаемых вариантов делит его на 1024-битные области rate и capacity, но само состояние и это разделение ещё не утверждены.
 
-Целевая длина результата — 1024 бита, то есть первые 16 слов итогового состояния в рассматриваемом кандидате.
+Целевая длина дайджеста — 1024 бита. Поглощение сообщения, финализация и извлечение дайджеста **не определены**. Нельзя считать, что результатом автоматически становятся первые 16 слов итогового состояния.
 
-Этот профиль остаётся исследовательским предложением до утверждения в главной спецификации SHA-X. Ключевая перестановка \(P_X\) ещё не спроектирована. До её определения нельзя выпускать совместимую реализацию или заявлять криптографическую стойкость.
+Исследовательские материалы:
+- [Сравнение SPN, ARX и Feistel](docs/PERMUTATION-DESIGN.md)
+- [Два архитектурных кандидата P_X-1 и P_X-2](docs/PERMUTATION-CANDIDATES.md)
+
+Перестановка \\(P_X\\), её параметры и режим хеширования пока не утверждены. До их определения нельзя выпускать совместимую реализацию или заявлять криптографическую стойкость.
 
 ## 5. Принципы реализации
 
@@ -182,11 +186,15 @@ The main SHA-X repository contains the project concept, requirements and normati
 
 ## 4. Current architecture
 
-The proposed profile uses a 2048-bit state consisting of 32 64-bit words. The first 16 words form the 1024-bit rate portion; the remaining 16 form the 1024-bit capacity portion.
+Research currently considers a candidate 2048-bit state consisting of 32 64-bit words. One explored profile divides it into 1024-bit rate and capacity portions, but neither the state width nor this split has been approved.
 
-The target digest is 1024 bits, or the first 16 words of the final state in this candidate.
+The target digest is 1024 bits. Message absorption, finalization and digest extraction are **not defined**. The digest must not be assumed to equal the first 16 words of the final state.
 
-This profile remains a research proposal until approved in the main SHA-X specification. The core permutation \(P_X\) has not yet been designed. No interoperable implementation or cryptographic security claim is possible before it is defined.
+Permutation research:
+- [SPN, ARX and Feistel design study](docs/PERMUTATION-DESIGN.md)
+- [Two P_X-1 and P_X-2 candidate architectures](docs/PERMUTATION-CANDIDATES.md)
+
+The permutation \\(P_X\\), its parameters and the hash mode remain unapproved. No interoperable implementation or cryptographic security claim is possible before they are fully specified.
 
 ## 5. Implementation principles
 
