@@ -23,7 +23,7 @@ The following values are project requirements or current candidates; they must n
 | Round count | — | Open |
 | Padding and domain separation | — | Open |
 
-For a sponge over a 2048-bit permutation, a rate of 1024 bits implies a capacity of 1024 bits. The Keccak team describes a generic sponge security claim of approximately 2^(c/2), unless a cheaper generic attack applies. With c = 1024, this gives a 512-bit generic security level for the construction-level claim. This is not a claim about a concrete P_X: structural weaknesses, distinguishers, differential trails, or implementation defects can reduce security substantially. 
+For the classical sponge, a peer-reviewed CRYPTO 2026 paper gives tight generic bounds in the ideal-permutation model: collision resistance of min(n/2,c/2), second-preimage resistance of min(n,c/2), and preimage resistance of min(n,max(n-r,c/2)) bits. For the current candidate n = r = c = 1024, each bound is 512 bits. These are construction-level bounds, not claims about a concrete P_X; structural weaknesses, distinguishers, differential trails, or implementation defects can reduce security substantially. See [Sponge Security and Parameter Options](./SPONGE-SECURITY-OPTIONS.md) for the parameter comparison and an alternative mode under study.
 
 The rate/capacity split and output procedure must be specified together. A 1024-bit digest cannot be defined merely by saying “take the first 16 words” unless the exact state layout, squeeze procedure, domain separation and serialization are fixed.
 
