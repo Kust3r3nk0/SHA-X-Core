@@ -93,7 +93,8 @@ SHA-X-Core/
 │   ├── CORE-ARCHITECTURE.md
 │   ├── DEVELOPMENT-PLAN.md
 │   ├── PERMUTATION-DESIGN.md
-│   └── PERMUTATION-CANDIDATES.md
+│   ├── PERMUTATION-CANDIDATES.md
+│   └── SPONGE-SECURITY-OPTIONS.md
 ├── src/                 # будет добавлен после выбора языка и утверждения API
 ├── tests/               # модульные и интеграционные тесты
 ├── test-vectors/        # опубликованные контрольные векторы
@@ -110,6 +111,9 @@ SHA-X-Core/
 
 - [Основной проект SHA-X](https://github.com/Kust3r3nk0/SHA-X)
 - [Математическая спецификация SHA-X](https://github.com/Kust3r3nk0/SHA-X/blob/main/docs/SHA-X-SPECIFICATION.md)
+- [Исследование архитектур перестановки](docs/PERMUTATION-DESIGN.md)
+- [Кандидаты P_X-1 и P_X-2](docs/PERMUTATION-CANDIDATES.md)
+- [Параметры sponge и уровни стойкости](docs/SPONGE-SECURITY-OPTIONS.md)
 
 ## 8. Текущий статус
 
@@ -118,6 +122,7 @@ SHA-X-Core/
 - [x] Определены границы ответственности.
 - [x] Подготовлены исследовательские шаблоны P_X-1 (SPN) и P_X-2 (ARX-Feistel).
 - [x] Добавлены воспроизводимые Python-проверки компонентов и обратных преобразований.
+- [x] Сравнены generic-оценки стойкости для нескольких sponge-профилей.
 - [ ] Выбран и полностью проанализирован вариант \\(P_X\\).
 - [ ] Утверждён нормативный профиль SHA-X.
 - [ ] Подготовлена эталонная реализация.
@@ -220,7 +225,10 @@ SHA-X-Core/
 ├── README.md
 ├── docs/
 │   ├── CORE-ARCHITECTURE.md
-│   └── DEVELOPMENT-PLAN.md
+│   ├── DEVELOPMENT-PLAN.md
+│   ├── PERMUTATION-DESIGN.md
+│   ├── PERMUTATION-CANDIDATES.md
+│   └── SPONGE-SECURITY-OPTIONS.md
 ├── src/                 # add after language and API approval
 ├── tests/               # unit and integration tests
 ├── test-vectors/        # published known-answer vectors
@@ -234,6 +242,9 @@ Source and test directories will be introduced together with the selected implem
 
 - [Main SHA-X project](https://github.com/Kust3r3nk0/SHA-X)
 - [SHA-X mathematical specification](https://github.com/Kust3r3nk0/SHA-X/blob/main/docs/SHA-X-SPECIFICATION.md)
+- [Permutation architecture study](docs/PERMUTATION-DESIGN.md)
+- [P_X-1 and P_X-2 candidate designs](docs/PERMUTATION-CANDIDATES.md)
+- [Sponge security and parameter options](docs/SPONGE-SECURITY-OPTIONS.md)
 
 ## 8. Current status
 
@@ -242,6 +253,7 @@ Source and test directories will be introduced together with the selected implem
 - [x] Responsibility boundaries defined.
 - [x] Research templates prepared for P_X-1 (SPN) and P_X-2 (ARX-Feistel).
 - [x] Reproducible Python checks added for components and inverse transformations.
+- [x] Generic security bounds compared for multiple sponge profiles.
 - [ ] Select and fully analyze a \\(P_X\\) candidate.
 - [ ] Approve the normative SHA-X profile.
 - [ ] Reference implementation prepared.
