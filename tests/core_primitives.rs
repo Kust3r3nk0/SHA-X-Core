@@ -12,15 +12,24 @@ fn word_addition_wraps_modulo_2_pow_64() {
 
 #[test]
 fn word_rotation_matches_expected_value() {
-    assert_eq!(Word64(0x0123_4567_89AB_CDEF).rotate_left(8).get(), 0x2345_6789_ABCD_EF01);
+    assert_eq!(
+        Word64(0x0123_4567_89AB_CDEF).rotate_left(8).get(),
+        0x2345_6789_ABCD_EF01,
+    );
     assert_eq!(Word64(7).rotate_left(64).get(), 7);
 }
 
 #[test]
 fn word_serialization_has_explicit_endianness() {
     let word = Word64(0x0123_4567_89AB_CDEF);
-    assert_eq!(word.to_be_bytes(), [0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF]);
-    assert_eq!(word.to_le_bytes(), [0xEF, 0xCD, 0xAB, 0x89, 0x67, 0x45, 0x23, 0x01]);
+    assert_eq!(
+        word.to_be_bytes(),
+        [0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF],
+    );
+    assert_eq!(
+        word.to_le_bytes(),
+        [0xEF, 0xCD, 0xAB, 0x89, 0x67, 0x45, 0x23, 0x01],
+    );
 }
 
 #[test]
